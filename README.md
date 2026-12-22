@@ -4,7 +4,7 @@
 
 Prepare resin prints from Codex on Windows. This independent MCP server checks a local STL, adds supports and a raft, then optionally opens the result in CHITUBOX.
 
-> **Experimental** — Supports are fused into a new STL. Review every layer before printing. The server does not slice, control a printer or read your resin profile.
+> **Experimental** — Supports are fused into a new STL. Review every layer before printing. Optional slicing requires an explicit profile. No printer control.
 
 ## Installation
 
@@ -17,7 +17,7 @@ You need Windows x64, [Python 3.13 x64](https://www.python.org/downloads/windows
 ```powershell
 python --version
 codex --version
-.\install.ps1
+.\install.ps1 -WithSlicing
 codex mcp get chitubox
 ```
 
@@ -26,7 +26,7 @@ Restart Codex and ask it to call `chitubox.status`. Expect `installed: true`.
 For custom paths, replace both examples below.
 
 ```powershell
-.\install.ps1 -Python 'C:\Python313\python.exe' -Chitubox 'D:\CHITUBOX\CHITUBOX.exe'
+.\install.ps1 -WithSlicing -Python 'C:\Python313\python.exe' -Chitubox 'D:\CHITUBOX\CHITUBOX.exe'
 ```
 
 If Windows blocks a downloaded script, review its contents before running `Unblock-File .\install.ps1`. The installer registers a user-level stdio server and replaces any Codex entry named `chitubox`.
@@ -41,6 +41,7 @@ Use your actual build dimensions. The source stays intact. The new file appears 
 
 | MCP | Action |
 |---|---|
+| `slice_resin` | Slice a prepared STL to SL1 or CTB v3/v4 |
 | `status` | Check the executable path |
 | `inspect_stl` | Measure dimensions, winding, closed edges and geometric volume |
 | `prepare_resin` | Rotate, lift, add supports and check the exported mesh |
@@ -69,6 +70,18 @@ Example arguments for `prepare_resin`
 
 Use trusted local STL files in mm, up to 250 MB and 400 mm per rotated axis. Angles are degrees in X, Y, Z order. Spacing accepts 2–10 mm, tip diameter 0.25–1 mm and lift 4–20 mm. By default yaw is 0°, launch is false and no build volume is checked.
 
+## Automatic slicing
+
+The `-WithSlicing` switch downloads official Windows x64 archives of [PrusaSlicer 2.9.8](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8) and [UVtools 7.2.3](https://github.com/sn4k3/UVtools/releases/tag/v7.2.3) and verifies SHA-256 before extraction. Omit the switch for a lightweight installation. Restart Codex and check both engine paths in `status`. Slicing runs locally outside the CHITUBOX user interface.
+
+1. Use the output of `prepare_resin` or a connected STL with supports already attached. The slicer adds no extra supports or raft.
+2. Copy [demo.json](demo.json) and replace all values with validated printer and resin settings. **Never print the fictional demo profile.** Use landscape XY coordinates, dimensions in mm, resolution in pixels, exposure in seconds and speeds in mm/min. Set both mirror flags for your LCD.
+3. Pass the absolute STL path as `path` and the JSON objects as arguments to `slice_resin`. With only `profile`, PrusaSlicer generates SL1 with its own fade settings. Add `ctb` to convert with UVtools, selecting version 3 or 4 explicitly. A unique file is written next to the input.
+
+> Prepare my STL and call slice_resin on the supported output using profile and ctb from my validated JSON. Report layer count and verified settings. Do not send anything to a printer.
+
+The server checks archive integrity, raster dimensions and layer count. CTB readback checks version, pixel resolution, layer height, exposures, bottom count and specified lift and retract settings. Delays and multi-stage motion are not configured. If your printer requires those settings or a different format, do not print the output. Inspect the result in UVtools. No physical print has been validated.
+
 ## Before slicing
 
 Contacts are sampled at local minima and downward faces. Some islands can be missed. The skipped count refers to rejected candidates. Setting plate_only to false allows contacts on the model, including internal surfaces. Inspect support access, holes, drainage, suction, margins and the selected resin profile. Avoid adding automatic supports twice. If validation fails, repair the original or change angles and spacing.
@@ -77,8 +90,10 @@ Contacts are sampled at local minima and downward faces. Some islands can be mis
 
 Run the local cube test without launching CHITUBOX.
 
+Omit `--slice` if you did not install the engines.
+
 ```powershell
-& "$env:LOCALAPPDATA\chitubox-mcp\runtime\Scripts\python.exe" .\test_stdio.py
+& "$env:LOCALAPPDATA\chitubox-mcp\runtime\Scripts\python.exe" .\test_stdio.py --slice
 ```
 
 To update, rerun the installer from a fresh download. To unregister, run `codex mcp remove chitubox`. Local files remain in `%LOCALAPPDATA%\chitubox-mcp`.

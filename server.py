@@ -8,6 +8,8 @@ import manifold3d as md
 import trimesh
 from mcp.server.fastmcp import FastMCP
 
+from resin_slice import Profile, Motion, engines, slice_file
+
 app = FastMCP("chitubox")
 
 
@@ -26,7 +28,7 @@ def stl(path):
 def status() -> dict:
     """Check slicer installation and describe the integration limits."""
     return dict(executable=str(executable()), installed=executable().is_file(),
-                supports="STL geometry only", slicing=False, printer_control=False)
+                supports="STL geometry only", slicing=bool(engines()["prusa"]), engines=engines(), printer_control=False)
 
 
 @app.tool()
@@ -177,6 +179,16 @@ def prepare_resin(path: str, tilt_x: float = -18, tilt_y: float = 8,
         except OSError as exc:
             result["launch_error"] = str(exc)
     return result
+
+
+@app.tool()
+def slice_resin(path: str, profile: Profile, ctb: Motion | None = None) -> dict:
+    """Slice one prepared STL using an explicit landscape printer/resin profile.
+    Omit ctb for SL1. Provide ctb motion and version for CTB. Do not guess settings.
+    No extra supports, automatic printing or uploads. Speeds are mm/min.
+    """
+    src = stl(path)
+    return slice_file(src, load(src), profile, ctb)
 
 
 if __name__ == "__main__":

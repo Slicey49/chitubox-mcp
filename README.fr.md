@@ -4,7 +4,7 @@
 
 Préparez vos impressions résine depuis Codex sous Windows. Ce serveur MCP indépendant analyse un STL local, ajoute des supports et un socle, puis peut ouvrir le résultat dans CHITUBOX.
 
-> **Expérimental** — Les supports sont fusionnés dans un nouveau STL. Vérifiez chaque couche avant impression. Le serveur ne tranche pas le fichier, ne pilote pas l’imprimante et ne lit pas votre profil de résine.
+> **Expérimental** — Les supports sont fusionnés dans un nouveau STL. Vérifiez chaque couche avant impression. Le tranchage optionnel exige un profil explicite. Aucun pilotage de l’imprimante.
 
 ## Installation
 
@@ -17,7 +17,7 @@ Prérequis sous Windows x64 : [Python 3.13 x64](https://www.python.org/download
 ```powershell
 python --version
 codex --version
-.\install.ps1
+.\install.ps1 -WithSlicing
 codex mcp get chitubox
 ```
 
@@ -26,7 +26,7 @@ Relancez Codex et demandez-lui d’appeler `chitubox.status`. Résultat attendu 
 Pour des emplacements personnalisés, adaptez les deux chemins ci-dessous.
 
 ```powershell
-.\install.ps1 -Python 'C:\Python313\python.exe' -Chitubox 'D:\CHITUBOX\CHITUBOX.exe'
+.\install.ps1 -WithSlicing -Python 'C:\Python313\python.exe' -Chitubox 'D:\CHITUBOX\CHITUBOX.exe'
 ```
 
 Si Windows bloque le script téléchargé, vérifiez son contenu avant de lancer `Unblock-File .\install.ps1`. Le programme installe un serveur stdio pour votre compte et remplace toute entrée Codex nommée `chitubox`.
@@ -41,6 +41,7 @@ Remplacez les dimensions par celles de votre machine. L’original est conservé
 
 | MCP | Fonction |
 |---|---|
+| `slice_resin` | Trancher un STL préparé en SL1 ou CTB v3/v4 |
 | `status` | Vérifier le chemin de l’exécutable |
 | `inspect_stl` | Mesurer les dimensions et le volume géométrique, vérifier les normales et la fermeture |
 | `prepare_resin` | Orienter, surélever, ajouter les supports et contrôler le maillage exporté |
@@ -69,6 +70,18 @@ Exemple de paramètres pour `prepare_resin`
 
 Utilisez des STL locaux de confiance en mm, de 250 Mo maximum et de 400 mm par axe après rotation. Les angles sont en degrés dans l’ordre X, Y, Z. Espacement de 2 à 10 mm, diamètre de pointe de 0,25 à 1 mm et élévation de 4 à 20 mm. Par défaut, yaw vaut 0°, launch vaut false et le volume machine n’est pas contrôlé.
 
+## Tranchage automatique
+
+L’option `-WithSlicing` télécharge les archives officielles Windows x64 de [PrusaSlicer 2.9.8](https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8) et [UVtools 7.2.3](https://github.com/sn4k3/UVtools/releases/tag/v7.2.3) et vérifie les empreintes SHA-256 avant extraction. Omettez ce paramètre pour une installation légère. Relancez Codex et vérifiez les deux chemins dans `status`. Le tranchage s’exécute localement en dehors de l’interface CHITUBOX.
+
+1. Utilisez le résultat de `prepare_resin` ou un STL déjà supporté en un seul volume. Aucun support ni socle supplémentaire ne sera ajouté.
+2. Copiez [demo.json](demo.json) et remplacez toutes les valeurs par les réglages validés de votre machine et de votre résine. **N’imprimez jamais avec ce profil fictif.** Utilisez les axes XY en mode paysage, les dimensions en mm, la résolution en pixels, les expositions en secondes et les vitesses en mm/min. Réglez les deux paramètres de miroir selon votre écran.
+3. Passez à `slice_resin` le chemin absolu du STL dans `path` et les objets JSON comme arguments. Avec `profile` seul, PrusaSlicer produit un SL1 avec ses propres couches de transition. Ajoutez `ctb` pour convertir avec UVtools, en choisissant explicitement la version 3 ou 4. Le résultat porte un nom unique à côté de la source.
+
+> Prépare mon STL puis appelle slice_resin sur le résultat supporté avec les paramètres profile et ctb de mon JSON validé. Indique le nombre de couches et les réglages relus. N’envoie rien à l’imprimante.
+
+Le serveur contrôle l’intégrité de l’archive, la taille des images et le nombre de couches. Pour le CTB, il relit la version, la résolution, la hauteur de couche, les expositions, le nombre de couches de base et les réglages fournis de levage et de retour. Les temporisations et les mouvements à plusieurs vitesses ne sont pas configurés. Si votre imprimante les exige ou utilise un autre format, n’imprimez pas le résultat. Inspectez le fichier dans UVtools. Aucune impression physique n’a été validée.
+
 ## Avant le tranchage
 
 Le calcul échantillonne les minima locaux et les faces orientées vers le bas. Des îlots peuvent subsister. Le compteur skipped indique les candidats rejetés. Avec plate_only réglé sur false, des piliers peuvent partir de la pièce, y compris à l’intérieur. Vérifiez les accès, les alésages, le drainage, les effets de ventouse, les marges et le profil de résine. Évitez une seconde génération automatique de supports. En cas d’échec, réparez l’original ou ajustez les angles et l’espacement.
@@ -77,8 +90,10 @@ Le calcul échantillonne les minima locaux et les faces orientées vers le bas. 
 
 Lancez le test local sur un cube sans ouvrir CHITUBOX.
 
+Omettez `--slice` si vous n’avez pas installé les moteurs.
+
 ```powershell
-& "$env:LOCALAPPDATA\chitubox-mcp\runtime\Scripts\python.exe" .\test_stdio.py
+& "$env:LOCALAPPDATA\chitubox-mcp\runtime\Scripts\python.exe" .\test_stdio.py --slice
 ```
 
 Pour mettre à jour, relancez le script depuis la nouvelle archive. Pour désactiver le serveur, utilisez `codex mcp remove chitubox`. Les fichiers locaux restent dans `%LOCALAPPDATA%\chitubox-mcp`.

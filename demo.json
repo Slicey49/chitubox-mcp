@@ -1,0 +1,23 @@
+{
+  "profile": {
+    "width_mm": 120,
+    "depth_mm": 68,
+    "height_mm": 150,
+    "pixels_x": 1200,
+    "pixels_y": 680,
+    "mirror_x": false,
+    "mirror_y": false,
+    "layer_mm": 0.1,
+    "exposure_s": 2,
+    "bottom_exposure_s": 25
+  },
+  "ctb": {
+    "version": 4,
+    "bottom_layers": 5,
+    "lift_mm": 7,
+    "bottom_lift_mm": 8,
+    "lift_mm_min": 65,
+    "bottom_lift_mm_min": 50,
+    "retract_mm_min": 150
+  }
+}

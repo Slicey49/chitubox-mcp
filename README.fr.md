@@ -99,3 +99,7 @@ Omettez `--slice` si vous n’avez pas installé les moteurs.
 Pour mettre à jour, relancez le script depuis la nouvelle archive. Pour désactiver le serveur, utilisez `codex mcp remove chitubox`. Les fichiers locaux restent dans `%LOCALAPPDATA%\chitubox-mcp`.
 
 Projet indépendant utilisant la [CHITUBOX CLI](https://docs.chitubox.com/en-US/chitubox/latest/developer-reference).
+
+## Licence
+
+Le code original de CHITUBOX MCP dans ce dépôt est distribué sous [licence MIT](LICENSE). CHITUBOX, PrusaSlicer, UVtools et les dépendances Python sont des logiciels tiers distincts qui restent soumis à leurs propres licences et conditions. Ce dépôt ne modifie pas leurs licences.

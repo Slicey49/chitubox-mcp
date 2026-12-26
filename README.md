@@ -99,3 +99,7 @@ Omit `--slice` if you did not install the engines.
 To update, rerun the installer from a fresh download. To unregister, run `codex mcp remove chitubox`. Local files remain in `%LOCALAPPDATA%\chitubox-mcp`.
 
 Independent project using the [CHITUBOX CLI](https://docs.chitubox.com/en-US/chitubox/latest/developer-reference).
+
+## License
+
+The original CHITUBOX MCP code in this repository is licensed under the [MIT License](LICENSE). CHITUBOX, PrusaSlicer, UVtools and the Python dependencies are separate third-party software and remain subject to their own licenses and terms. This repository does not relicense those products.

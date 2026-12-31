@@ -2,13 +2,17 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-Préparez vos impressions résine depuis Codex sous Windows. Ce serveur MCP indépendant analyse un STL local, ajoute des supports et un socle, puis peut ouvrir le résultat dans CHITUBOX.
+**Demandez à votre assistant IA de préparer une impression résine.** Ce serveur MCP indépendant pour Windows analyse un STL local, l’incline, ajoute des supports et un socle, puis peut ouvrir le résultat dans CHITUBOX ou le trancher en SL1 ou CTB. Vos fichiers restent sur votre PC.
+
+![Une tour d’échecs en STL avant et après prepare_resin : inclinée, avec 33 supports, des renforts et un socle](docs/before-after.png)
+
+*Résultat réel de `prepare_resin` sur une petite tour : 33 contacts, 22 renforts, maillage fermé. Image de synthèse, pièce non imprimée.*
 
 > **Expérimental** — Les supports sont fusionnés dans un nouveau STL. Vérifiez chaque couche avant impression. Le tranchage optionnel exige un profil explicite. Aucun pilotage de l’imprimante.
 
 ## Installation
 
-Prérequis sous Windows x64 : [Python 3.13 x64](https://www.python.org/downloads/windows/), [CHITUBOX](https://www.chitubox.com/) et [Codex CLI](https://developers.openai.com/codex/cli/).
+Prérequis sous Windows x64 : [Python 3.13 x64](https://www.python.org/downloads/windows/), [CHITUBOX](https://www.chitubox.com/) et [Codex CLI](https://developers.openai.com/codex/cli/), ou [un autre client MCP](#autres-clients-mcp).
 
 1. Téléchargez et décompressez le [ZIP](https://github.com/Slicey49/chitubox-mcp/archive/refs/heads/main.zip).
 2. Ouvrez PowerShell dans le dossier contenant `install.ps1`.
@@ -30,6 +34,16 @@ Pour des emplacements personnalisés, adaptez les deux chemins ci-dessous.
 ```
 
 Si Windows bloque le script téléchargé, vérifiez son contenu avant de lancer `Unblock-File .\install.ps1`. Le programme installe un serveur stdio pour votre compte et remplace toute entrée Codex nommée `chitubox`.
+
+### Autres clients MCP
+
+Le serveur utilise le protocole MCP standard via stdio, Codex n’est donc pas obligatoire. L’option `-NoCodex` évite son enregistrement.
+
+```powershell
+.\install.ps1 -WithSlicing -NoCodex
+```
+
+L’installation se termine en affichant un bloc `mcpServers`. Ajoutez-le à la configuration de votre client, par exemple `%APPDATA%\Claude\claude_desktop_config.json` pour Claude Desktop, puis relancez-le. Seul Codex a été utilisé en pratique. Si vous essayez un autre client, [dites-nous ce que ça donne](https://github.com/Slicey49/chitubox-mcp/issues).
 
 ## Premier essai
 
@@ -99,6 +113,10 @@ Omettez `--slice` si vous n’avez pas installé les moteurs.
 Pour mettre à jour, relancez le script depuis la nouvelle archive. Pour désactiver le serveur, utilisez `codex mcp remove chitubox`. Les fichiers locaux restent dans `%LOCALAPPDATA%\chitubox-mcp`.
 
 Projet indépendant utilisant la [CHITUBOX CLI](https://docs.chitubox.com/en-US/chitubox/latest/developer-reference).
+
+## Vos retours
+
+Votre imprimante, votre résine et vos supports ratés nous intéressent. Ouvrez une [issue](https://github.com/Slicey49/chitubox-mcp/issues) avec les réglages utilisés. Si le projet vous aide, une étoile aide les autres à le trouver.
 
 ## Licence
 

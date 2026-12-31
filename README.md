@@ -2,13 +2,17 @@
 
 [English](README.md) · [Français](README.fr.md)
 
-Prepare resin prints from Codex on Windows. This independent MCP server checks a local STL, adds supports and a raft, then optionally opens the result in CHITUBOX.
+**Ask your AI assistant to prepare a resin print.** This independent MCP server for Windows checks a local STL, tilts it, adds supports and a raft, then can open the result in CHITUBOX or slice it to SL1 or CTB. Files stay on your PC.
+
+![A chess rook STL before and after prepare_resin: tilted, with 33 supports, braces and a raft](docs/before-after.png)
+
+*Actual output of `prepare_resin` on a small rook: 33 contacts, 22 braces, closed mesh. Rendered, not printed.*
 
 > **Experimental** — Supports are fused into a new STL. Review every layer before printing. Optional slicing requires an explicit profile. No printer control.
 
 ## Installation
 
-You need Windows x64, [Python 3.13 x64](https://www.python.org/downloads/windows/), [CHITUBOX](https://www.chitubox.com/) and [Codex CLI](https://developers.openai.com/codex/cli/).
+You need Windows x64, [Python 3.13 x64](https://www.python.org/downloads/windows/), [CHITUBOX](https://www.chitubox.com/) and [Codex CLI](https://developers.openai.com/codex/cli/), or [another MCP client](#other-mcp-clients).
 
 1. Download and extract the [ZIP](https://github.com/Slicey49/chitubox-mcp/archive/refs/heads/main.zip).
 2. Open PowerShell in the folder containing `install.ps1`.
@@ -30,6 +34,16 @@ For custom paths, replace both examples below.
 ```
 
 If Windows blocks a downloaded script, review its contents before running `Unblock-File .\install.ps1`. The installer registers a user-level stdio server and replaces any Codex entry named `chitubox`.
+
+### Other MCP clients
+
+The server uses standard MCP over stdio, so Codex is not required. Skip its registration with `-NoCodex`.
+
+```powershell
+.\install.ps1 -WithSlicing -NoCodex
+```
+
+The installer ends by printing an `mcpServers` block. Merge it into your client's configuration, for example `%APPDATA%\Claude\claude_desktop_config.json` for Claude Desktop, then restart the client. Only Codex has been used in practice so far. If you try another client, [tell us how it went](https://github.com/Slicey49/chitubox-mcp/issues).
 
 ## Try it
 
@@ -99,6 +113,10 @@ Omit `--slice` if you did not install the engines.
 To update, rerun the installer from a fresh download. To unregister, run `codex mcp remove chitubox`. Local files remain in `%LOCALAPPDATA%\chitubox-mcp`.
 
 Independent project using the [CHITUBOX CLI](https://docs.chitubox.com/en-US/chitubox/latest/developer-reference).
+
+## Feedback
+
+Your printer, your resin and your failed supports are useful information. Open an [issue](https://github.com/Slicey49/chitubox-mcp/issues) with the settings you used. If the project helps you, a star makes it easier for others to find.
 
 ## License
 

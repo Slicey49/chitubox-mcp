@@ -1,4 +1,4 @@
-param([string]$Python="python", [string]$Chitubox="$env:ProgramFiles\CHITUBOX\CHITUBOX.exe", [switch]$WithSlicing)
+param([string]$Python="python", [string]$Chitubox="$env:ProgramFiles\CHITUBOX\CHITUBOX.exe", [switch]$WithSlicing, [switch]$NoCodex)
 $ErrorActionPreference="Stop"
 $root=Join-Path $env:LOCALAPPDATA "chitubox-mcp"
 $venv=Join-Path $root "runtime"
@@ -32,6 +32,12 @@ if ($WithSlicing) {
 }
 Copy-Item -LiteralPath "$PSScriptRoot\resin_slice.py" -Destination "$root\resin_slice.py" -Force
 Copy-Item -LiteralPath "$PSScriptRoot\server.py" -Destination "$root\server.py" -Force
+if ($NoCodex) {
+    # Other MCP clients: print a configuration to paste, change nothing else.
+    $server = [ordered]@{command=$py; args=@("$root\server.py"); env=[ordered]@{LOCALAPPDATA=$env:LOCALAPPDATA; CHITUBOX_EXE=$Chitubox}}
+    [ordered]@{mcpServers=[ordered]@{chitubox=$server}} | ConvertTo-Json -Depth 6
+    return
+}
 & codex mcp add chitubox --env "LOCALAPPDATA=$env:LOCALAPPDATA" --env "CHITUBOX_EXE=$Chitubox" -- $py "$root\server.py"
 if ($LASTEXITCODE) {throw "Erreur Codex"}
 & codex mcp get chitubox

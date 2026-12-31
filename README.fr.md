@@ -2,6 +2,8 @@
 
 [English](README.md) · [Français](README.fr.md)
 
+[![CHITUBOX MCP on Glama](https://glama.ai/mcp/servers/Slicey49/chitubox-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Slicey49/chitubox-mcp)
+
 **Demandez à votre assistant IA de préparer une impression résine.** Ce serveur MCP indépendant pour Windows analyse un STL local, l’incline, ajoute des supports et un socle, puis peut ouvrir le résultat dans CHITUBOX ou le trancher en SL1 ou CTB. Vos fichiers restent sur votre PC.
 
 ![Une tour d’échecs en STL avant et après prepare_resin : inclinée, avec 33 supports, des renforts et un socle](docs/before-after.png)
@@ -113,6 +115,10 @@ Omettez `--slice` si vous n’avez pas installé les moteurs.
 Pour mettre à jour, relancez le script depuis la nouvelle archive. Pour désactiver le serveur, utilisez `codex mcp remove chitubox`. Les fichiers locaux restent dans `%LOCALAPPDATA%\chitubox-mcp`.
 
 Projet indépendant utilisant la [CHITUBOX CLI](https://docs.chitubox.com/en-US/chitubox/latest/developer-reference).
+
+## Fiche Glama
+
+Découvrez le serveur et consultez ses notes sur la [page CHITUBOX MCP de Glama](https://glama.ai/mcp/servers/Slicey49/chitubox-mcp). Le serveur a besoin de Windows et de vos fichiers locaux : il s’exécute donc sur votre PC, pas en ligne.
 
 ## Vos retours
 

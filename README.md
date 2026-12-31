@@ -2,6 +2,8 @@
 
 [English](README.md) · [Français](README.fr.md)
 
+[![CHITUBOX MCP on Glama](https://glama.ai/mcp/servers/Slicey49/chitubox-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Slicey49/chitubox-mcp)
+
 **Ask your AI assistant to prepare a resin print.** This independent MCP server for Windows checks a local STL, tilts it, adds supports and a raft, then can open the result in CHITUBOX or slice it to SL1 or CTB. Files stay on your PC.
 
 ![A chess rook STL before and after prepare_resin: tilted, with 33 supports, braces and a raft](docs/before-after.png)
@@ -113,6 +115,10 @@ Omit `--slice` if you did not install the engines.
 To update, rerun the installer from a fresh download. To unregister, run `codex mcp remove chitubox`. Local files remain in `%LOCALAPPDATA%\chitubox-mcp`.
 
 Independent project using the [CHITUBOX CLI](https://docs.chitubox.com/en-US/chitubox/latest/developer-reference).
+
+## Glama listing
+
+Browse the server and check its ratings on the [CHITUBOX MCP page on Glama](https://glama.ai/mcp/servers/Slicey49/chitubox-mcp). The server needs Windows and your local files, so it runs on your PC rather than online.
 
 ## Feedback
 
